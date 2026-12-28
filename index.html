@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cue</title>
+<meta name="description" content="Read your script into the selfie lens, and record it.">
+<meta name="theme-color" content="#ffdf67">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cue">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="write">
+
+<section id="write">
+  <header>
+    <h1>Cue</h1>
+    <nav>
+      <button id="toTakes" class="quiet"><span data-t="takes"></span> <span id="takeCount"></span></button>
+      <button id="lang" class="quiet"></button>
+    </nav>
+  </header>
+
+  <textarea id="script" dir="auto" spellcheck="true" data-t-label="scriptLabel" data-t-placeholder="scriptHint"></textarea>
+
+  <div class="marks" role="group" data-t-label="markHelp">
+    <button data-mark="^"><i class="icon up lift"></i><span data-t="lift"></span></button>
+    <button data-mark="~"><i class="icon down lower"></i><span data-t="lower"></span></button>
+    <button data-mark="|"><i class="icon rest"></i><span data-t="pause"></span></button>
+  </div>
+
+  <div class="row">
+    <span id="estimate"></span>
+    <span class="end"><button id="suggest" class="quiet" data-t="suggest"></button><button id="paste" class="quiet" data-t="paste"></button><button id="clear" class="quiet" data-t="clear"></button></span>
+  </div>
+
+  <label class="slider"><span data-t="pace"></span><input type="range" class="wpm" min="80" max="260" step="5"><output class="wpmText"></output></label>
+
+  <fieldset id="presets">
+    <label><input type="radio" name="preset" value="natural"><span data-t="natural"></span></label>
+    <label><input type="radio" name="preset" value="calm"><span data-t="calm"></span></label>
+    <label><input type="radio" name="preset" value="punchy"><span data-t="punchy"></span></label>
+  </fieldset>
+  <p id="presetHelp"></p>
+
+  <p class="notice" role="status"><span></span> <button id="undo" class="quiet" data-t="undo" hidden></button></p>
+
+  <footer>
+    <button id="rehearse" class="big" data-t="rehearse"></button>
+    <button id="openCamera" class="big solid"></button>
+  </footer>
+</section>
+
+<section id="studio" hidden>
+  <video id="cam" muted autoplay playsinline></video>
+  <svg id="guide" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M45 40c-11 0-17.500 8-17.500 19.500S35 83 45 83s17.500-12 17.500-23.500S56 40 45 40Z"/>
+    <path d="M6 128c1-19 12-26 29-30v-7m49 37c-1-19-12-26-29-30v-7"/>
+  </svg>
+
+  <header>
+    <button id="leave" class="glass" data-t="back"></button>
+    <time id="clock">0:00</time>
+    <span id="presetName"></span>
+  </header>
+
+  <div id="ribbon" aria-hidden="true"></div>
+  <div id="count" aria-live="assertive" hidden></div>
+
+  <div class="panel">
+    <p id="hint" role="status"></p>
+    <progress id="progress" max="1" value="0"></progress>
+    <div id="meter"><span data-t="mic"></span><b><i></i></b></div>
+    <label class="slider"><output class="wpmText target"></output><input type="range" class="wpm" min="80" max="260" step="5" data-t-label="pace"></label>
+    <div id="displayOptions" hidden>
+      <label class="slider"><span data-t="size"></span><input type="range" id="size" min="22" max="48" step="1"></label>
+      <label class="slider"><span data-t="height"></span><input type="range" id="top" min="0" max="180" step="2"></label>
+      <label class="check"><input type="checkbox" id="showGuide"><span data-t="guide"></span></label>
+      <label class="check"><input type="checkbox" id="still"><span data-t="still"></span></label>
+    </div>
+    <div class="controls">
+      <div>
+        <button id="rewind" class="glass" data-t="previous"></button>
+      </div>
+      <button id="action"><b></b><span></span></button>
+      <div>
+        <button id="hold" class="glass"></button>
+        <button id="display" class="glass" data-t="display" aria-expanded="false" aria-controls="displayOptions"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="review" hidden>
+  <header><h2 data-t="review"></h2><button id="reviewBack" class="glass" data-t="takes"></button></header>
+  <video id="playback" controls playsinline></video>
+  <p id="takeInfo"></p>
+  <p class="notice" role="status"><span></span></p>
+  <footer>
+    <button id="share" class="big solid" data-t="share"></button>
+    <a id="save" class="big" data-t="save"></a>
+    <button id="retake" class="big" data-t="retake"></button>
+    <button id="remove" class="big danger" data-t="remove"></button>
+  </footer>
+</section>
+
+<section id="takes" hidden>
+  <header><h2 data-t="library"></h2><button id="takesBack" class="glass" data-t="back"></button></header>
+  <p class="notice" role="status"><span></span></p>
+  <p id="noTakes" data-t="noTakes"></p>
+  <ul id="takeList"></ul>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
